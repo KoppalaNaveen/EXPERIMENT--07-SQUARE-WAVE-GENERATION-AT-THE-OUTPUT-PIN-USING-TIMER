@@ -1,4 +1,4 @@
-# EXPERIMENT--07-SQUARE-WAVE-GENERATION-AT-THE-OUTPUT-PIN-USING-TIMER
+# EXPERIMENT 07 SQUARE WAVE GENERATION AT THE OUTPUT PIN USING TIMER
 
 ### Aim:
 To generate a PWM wave at the timer pin output and  simuate it on  proteus using an virtual oscilloscope  
@@ -96,6 +96,7 @@ Step14. click on debug and simulate using simulation as shown below
   
 
 ## STM 32 CUBE PROGRAM :
+
 ```
 /* USER CODE BEGIN Header */
 /**
@@ -105,7 +106,7 @@ Step14. click on debug and simulate using simulation as shown below
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -130,6 +131,7 @@ Step14. click on debug and simulate using simulation as shown below
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -163,6 +165,7 @@ static void MX_TIM2_Init(void);
   */
 int main(void)
 {
+
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
@@ -190,8 +193,8 @@ int main(void)
 
   /* USER CODE END 2 */
   HAL_TIM_Base_Start(&htim2);
-  HAL_TIM_PWM_Init(&htim2);
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+      HAL_TIM_PWM_Init(&htim2);
+      HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_1);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -279,7 +282,7 @@ static void MX_TIM2_Init(void)
     Error_Handler();
   }
   sConfigOC.OCMode = TIM_OCMODE_PWM1;
-  sConfigOC.Pulse = 900;
+  sConfigOC.Pulse = 750;
   sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
   if (HAL_TIM_PWM_ConfigChannel(&htim2, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
@@ -300,10 +303,14 @@ static void MX_TIM2_Init(void)
   */
 static void MX_GPIO_Init(void)
 {
+/* USER CODE BEGIN MX_GPIO_Init_1 */
+/* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
+/* USER CODE BEGIN MX_GPIO_Init_2 */
+/* USER CODE END MX_GPIO_Init_2 */
 }
 
 /* USER CODE BEGIN 4 */
@@ -342,42 +349,60 @@ void assert_failed(uint8_t *file, uint32_t line)
 }
 #endif /* USE_FULL_ASSERT */
 
-
 ```
 
 
-## Output screen shots of proteus  :
- 
-<img width="1920" height="1200" alt="723122356-5877048b-fdcb-4df0-aa48-91d9893e2117" src="https://github.com/user-attachments/assets/64431adf-9598-47be-8bcd-8532631aea54" />
-
-
- 
-<img width="1917" height="1197" alt="723125467-06875a69-837e-4702-8298-c16a2b734153" src="https://github.com/user-attachments/assets/32d90126-95cb-4fc4-81d8-982ba5eb6d8f" />
-
-
-
-<img width="1920" height="1200" alt="723125849-cb878601-d34c-4839-b278-3404f6b9c933" src="https://github.com/user-attachments/assets/f29f53d1-23b2-44c6-91c7-7c32fd543626" />
-
-
-
-
- ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
- 
-
 ## DUTY CYCLE AND FREQUENCY CALCULATION 
-FOR PULSE AT 500
 
-TON = 500 * 0.0625 us = 31.25 us TOFF = 62.5625 us - 31.25 us = 31.3125 us TOTAL TIME = (1000 + 1) * 0.0625 us = 62.5625 us FREQUENCY = 1 / 62.5625 us = 15.984 kHz (approx. 16 kHz) DUTY CYCLE = (500 / 1001) * 100% = 49.95% (approx. 50%)
-
-FOR PULSE AT 700
-
-TON = 700 * 0.0625 us = 43.75 us TOFF = 62.5625 us - 43.75 us = 18.8125 us TOTAL TIME = (1000 + 1) * 0.0625 us = 62.5625 us FREQUENCY = 1 / 62.5625 us = 15.984 kHz (approx. 16 kHz) DUTY CYCLE = (700 / 1001) * 100% = 69.93% (approx. 70%)
-
-FOR PULSE AT 900
-
-TON = 900 * 0.0625 us = 56.25 us TOFF = 62.5625 us - 56.25 us = 6.3125 us TOTAL TIME = (1000 + 1) * 0.0625 us = 62.5625 us FREQUENCY = 1 / 62.5625 us = 15.984 kHz (approx. 16 kHz) DUTY CYCLE = (900 / 1001) * 100% = 89.91% (approx. 90%)
-
-
+## FOR PULSE AT 250
+![Screenshot 2025-05-05 085519](https://github.com/user-attachments/assets/17898cc7-a91e-4fd1-a328-e90465bf732b)
+```
+TON = 1.5 * 10 * 10^-6
+    = 0.000015
+TOFF= 4.5 * 10 * 10^-6
+    = 0.000045
+TOTAL TIME = TON + TOFF
+           = 
+FREQUENCY = 1/(TOTAL TIME)
+          = 0.00006
+DUTY CYCLE = TON/(TON+TOFF)
+           = 0.000015/(0.00006)
+           = 0.25
+DUTY CYCLE (IN PERCENTAGE) = 0.25 * 100 
+           = 25%
+```           
+## FOR PULSE AT 500
+![Screenshot 2025-05-05 085615](https://github.com/user-attachments/assets/36c15ea4-ecd6-4ef4-a3bc-7958502b6776)
+```
+TON = 3 * 10 * 10^-6
+    = 0.00003
+TOFF= 3 * 10 * 10^-6
+    = 0.00003
+TOTAL TIME = TON + TOFF
+           = 0.00006
+FREQUENCY = 1/(TOTAL TIME)
+          = 16666.666666666
+DUTY CYCLE = TON/(TON+TOFF)
+           = 0.5
+DUTY CYCLE (IN PERCENTAGE) = 0.5 * 100
+           = 50%   
+```
+## FOR PULSE AT 700
+![Screenshot 2025-05-05 085704](https://github.com/user-attachments/assets/995dc4e7-dd31-42d8-a88a-70f254def5f7)
+```
+TON = 4.5 * 10 * 10^-6
+    = 0.000045
+TOFF= 1.5 * 10 * 10^-6
+    = 0.000015
+TOTAL TIME = TON + TOFF
+           = 0.00006
+FREQUENCY = 1/(TOTAL TIME)
+          = 16666.666666666
+DUTY CYCLE = TON/(TON+TOFF)
+           = 0.75
+DUTY CYCLE (IN PERCENTAGE) = 0.75 * 100
+           = 75% 
+```
 ## Result :
 A PWM Signal is generated using the following frequency and various duty cycles are simulated 
 
